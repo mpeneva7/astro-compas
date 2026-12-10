@@ -69,7 +69,7 @@ Layers (bottom → top): white page (CSS) · region label map (invisible, 2048²
 
 ## Adding content
 
-- **Illustration:** put a square black-on-white PNG/SVG in `public/illustrations/<category>/`, run `npm run make:assets` (thumbnail), add one `entry(...)` line in `src/config/illustrations.ts`, run `npm run validate:illustrations`. Categories with no illustrations (Animals, Unicorns) are hidden until you add some.
+- **Illustration:** put a square black-on-white PNG/SVG in `public/illustrations/<category>/`, run `npm run make:assets` (thumbnail), add one `entry(...)` line in `src/config/illustrations.ts`, run `npm run validate:illustrations`. Categories with no illustrations (Unicorns) are hidden until you add some.
 - **Category:** add it to `CATEGORIES` in the same file. **Palette:** add a 24-colour entry in `config/palettes.ts` (+ a material in `brushes/materials.ts` if it needs an effect). **Instrument:** add parameters in `config/brushes.ts` and a tip in `textures/`.
 - **Asset requirements:** square (1:1), white background, solid black outline, large closed areas, outline gaps < 4 px (wider gaps leak; the validator reports them).
 
@@ -78,7 +78,7 @@ Layers (bottom → top): white page (CSS) · region label map (invisible, 2048²
 - The Figma export is a *prototype*: its home/landing screen, "brush" tool, size stepper, "clear all" button, tip text and per-card numbering were **dropped** (brief: two screens, no brush settings, no accidental destructive actions, 4 instruments). Layout of the coloring screen is re-arranged (tools left, palettes right in landscape; stacked in portrait) to keep 56 px+ touch targets. Colours, Nunito font, radii, shadows, category cards and picture cards follow the design. The hero image (`boy-coloring.png`) is unused.
 - The Material Symbols icon font (Google CDN) was **replaced by inline SVG** illustrations of the instruments (no external dependency); Nunito is bundled via `@fontsource-variable/nunito`.
 - The Figma file has no app icon (its favicon is the generic Make scaffold mark); `public/icons/` contains an icon I drew in the design's style – **replace with an official one if available**.
-- Only 9 illustrations were supplied: Mermaids, Dinosaurs, Princesses. **No Animals/Unicorns art exists**, none was invented.
+- 14 illustrations are included: Mermaids (3), Dinosaurs (5), Princesses (3), Animals (3). **No Unicorn art was supplied**, none was invented. The supplied boy-with-crayons picture has no category and is unused.
 - Paint and glitter share one raster layer (instead of separate layers 2 and 3) so erase/undo/over-painting remove glitter exactly with its pigment.
 - Sparkling-palette Bulgarian colour names are my own (the design only names the regular and neon palettes). Texture/brush numbers were tuned visually from the initial values (added per-stamp `flow`; edge softness reduced).
 - The outline validator flags 3 shipped pictures (dino-grass-1/-2, princess-butterfly-3) whose source art has deliberate open strokes (≈4–14 px) – head and neck are one region there. Not a bug; fix by closing the line in the source art if separate regions are wanted.

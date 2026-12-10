@@ -89,7 +89,7 @@ try {
 
   await page.goto(URL_);
   await page.waitForTimeout(600);
-  check('library lists 3 categories with art', (await page.locator('.category').count()) === 3);
+  check('library lists 4 categories with art', (await page.locator('.category').count()) === 4);
   await openPicture(page, null, 'Русалка с дълга коса');
 
   // ---- fresh illustration is uncolored -------------------------------------
@@ -235,7 +235,7 @@ try {
   const keep = await paintHash(page);
   await page.getByRole('button', { name: 'Към картинките' }).click();
   await page.waitForTimeout(300);
-  check('back button returns to the library', (await page.locator('.category').count()) === 3);
+  check('back button returns to the library', (await page.locator('.category').count()) === 4);
   await page.getByRole('button', { name: 'Русалка с дълга коса' }).click();
   await page.waitForTimeout(1800);
   const back = await paintHash(page);
@@ -266,7 +266,7 @@ try {
   offline.on('requestfailed', (r) => failed.push(r.url()));
   await offline.goto(URL_);
   await offline.waitForTimeout(800);
-  check('app loads offline (service worker)', (await offline.locator('.category').count()) === 3);
+  check('app loads offline (service worker)', (await offline.locator('.category').count()) === 4);
   await offline.getByRole('button', { name: 'Русалка с дълга коса' }).click();
   await offline.waitForTimeout(2000);
   check('illustration opens offline', (await offline.locator('[data-layer=outline]').count()) === 1 && failed.length === 0, failed.join(','));
