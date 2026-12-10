@@ -1,0 +1,32 @@
+{
+  "name": "tsveten-svyat-coloring-book",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline-first children's coloring book PWA (ages 2-4)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "validate:illustrations": "vitest run tests/illustrations.test.ts --reporter=verbose --disableConsoleIntercept",
+    "make:assets": "node scripts/make-assets.mjs",
+    "test:e2e": "node tests/e2e/smoke.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/nunito": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
