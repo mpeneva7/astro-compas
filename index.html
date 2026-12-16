@@ -227,16 +227,16 @@
             <p class="field-error" id="form-error-message" style="margin-top: 8px;"></p>
           </div>
         </div>
-
-        <!-- Success state - shown after form submission -->
-        <div id="reading-success-state" style="display: none; text-align: center;">
-          <p style="color: var(--muted-foreground); font-size: 1rem; margin-bottom: 24px;">Данните са получени! Остава само плащането – 29 € с ДДС:</p>
-          <a class="gumroad-button btn btn-filled" href="https://stankova767.gumroad.com/l/dwwuw" data-gumroad-overlay-checkout="true" style="text-decoration: none; color: white; cursor: pointer; display: inline-flex;">
-            <span>Заяви разчитане</span>
-          </a>
-          <p style="color: var(--muted-foreground); font-size: 0.9rem; margin-top: 16px;">Използвай същия имейл като във формата.</p>
-        </div>
       </form>
+
+      <!-- Success state - shown after form submission (OUTSIDE form) -->
+      <div id="reading-success-state" style="display: none; text-align: center; padding: 40px 20px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; max-width: 960px; margin: 0 auto;">
+        <p style="color: var(--muted-foreground); font-size: 1rem; margin-bottom: 24px;">Данните са получени! Остава само плащането – 29 € с ДДС:</p>
+        <a class="gumroad-button btn btn-filled" href="https://stankova767.gumroad.com/l/dwwuw" data-gumroad-overlay-checkout="true" style="text-decoration: none; color: white; cursor: pointer; display: inline-flex;">
+          <span>Заяви разчитане</span>
+        </a>
+        <p style="color: var(--muted-foreground); font-size: 0.9rem; margin-top: 16px;">Използвай същия имейл като във формата.</p>
+      </div>
 
       <!-- Gumroad Overlay configuration -->
       <script>
