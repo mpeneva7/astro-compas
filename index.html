@@ -274,26 +274,19 @@
         function openGumroadProduct(productUrl, e) {
           if (e) e.preventDefault();
 
-          // Create a temporary link element with Gumroad's expected attributes
-          const link = document.createElement('a');
-          link.href = productUrl + '?wanted=true';
-          link.className = 'gumroad-button';
-          link.setAttribute('data-gumroad-overlay-checkout', 'true');
-          link.setAttribute('data-gumroad-single-product', 'true');
-          link.style.display = 'none';
-
-          // Append to DOM temporarily so Gumroad's script can find it
-          document.body.appendChild(link);
-
-          // Dispatch click event for Gumroad's overlay handler
-          link.click();
-
-          // Clean up after a short delay
-          setTimeout(() => {
-            if (link.parentNode) {
-              link.parentNode.removeChild(link);
-            }
-          }, 100);
+          // Use Gumroad's built-in overlay opening
+          if (window.Gumroad) {
+            // Extract product ID from URL (last part after last /)
+            const productId = productUrl.split('/').pop().split('?')[0];
+            window.Gumroad.open({
+              product_id: productId,
+              is_upgrade_flow: false,
+              wanted: true
+            });
+          } else {
+            // Fallback: open in new window if Gumroad script hasn't loaded
+            window.open(productUrl + '?wanted=true', 'gumroad');
+          }
 
           return false;
         }
