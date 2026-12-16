@@ -1375,9 +1375,19 @@
     overlay.style.cssText = 'position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.4); display:flex; align-items:center; justify-content:center; z-index:9998; backdrop-filter:blur(4px);';
 
     var toast = document.createElement('div');
-    toast.style.cssText = 'background:#1E1428; border:1px solid rgba(182,157,232,0.2); border-radius:16px; padding:32px 28px; max-width:420px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.5); animation:slideUp 0.4s cubic-bezier(0.22,1,0.36,1) both; z-index:9999;';
+    toast.style.cssText = 'position:relative; background:#1E1428; border:1px solid rgba(182,157,232,0.2); border-radius:16px; padding:32px 28px; max-width:420px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.5); animation:slideUp 0.4s cubic-bezier(0.22,1,0.36,1) both; z-index:9999;';
 
-    toast.innerHTML = '<div style="display:flex; align-items:center; justify-content:center; margin-bottom:16px; width:48px; height:48px; background:rgba(76,175,80,0.15); border-radius:50%; margin-left:auto; margin-right:auto;">' +
+    // Close button
+    var closeBtn = document.createElement('button');
+    closeBtn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+    closeBtn.style.cssText = 'position:absolute; top:12px; right:12px; background:none; border:none; color:#B0ACBA; cursor:pointer; padding:4px; display:flex; align-items:center; justify-content:center; transition:color 0.2s; border-radius:4px;';
+    closeBtn.onmouseover = function() { closeBtn.style.color = '#E8E6ED'; };
+    closeBtn.onmouseout = function() { closeBtn.style.color = '#B0ACBA'; };
+    closeBtn.onclick = function() { overlay.remove(); };
+
+    toast.appendChild(closeBtn);
+
+    toast.innerHTML += '<div style="display:flex; align-items:center; justify-content:center; margin-bottom:16px; width:48px; height:48px; background:rgba(76,175,80,0.15); border-radius:50%; margin-left:auto; margin-right:auto;">' +
       '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4caf50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
       '<polyline points="20 6 9 17 4 12"></polyline>' +
       '</svg></div>' +
@@ -1392,6 +1402,13 @@
     var style = document.createElement('style');
     style.textContent = '@keyframes slideUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }';
     document.head.appendChild(style);
+
+    // Close overlay when clicking outside the toast
+    overlay.onclick = function(e) {
+      if (e.target === overlay) {
+        overlay.remove();
+      }
+    };
 
     document.body.appendChild(overlay);
   }
