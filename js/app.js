@@ -1126,6 +1126,11 @@
       hiddenField.value = '';
     }
   }
+
+  // Global function for external validation sync
+  window.syncBirthDateField = function() {
+    updateDateField();
+  };
   function updateTimeField() {
     var label = $('time-field-label'), value = $('time-field-value');
     var hiddenField = $('birth-time');
@@ -1141,6 +1146,11 @@
       hiddenField.value = '';
     }
   }
+
+  // Global function for external validation sync
+  window.syncBirthTimeField = function() {
+    updateTimeField();
+  };
 
   function showGenderError(msg) {
     var err = $('gender-error');

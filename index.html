@@ -262,7 +262,19 @@
           }
         }
 
+        function syncFormFieldsWithState() {
+          // Ensure hidden input fields are synced with app.js state
+          // Call the app.js functions to update birth-date and birth-time hidden fields
+          if (window.syncBirthDateField && typeof window.syncBirthDateField === 'function') {
+            window.syncBirthDateField();
+          }
+          if (window.syncBirthTimeField && typeof window.syncBirthTimeField === 'function') {
+            window.syncBirthTimeField();
+          }
+        }
+
         function validateNatalForm(requireEmail) {
+          syncFormFieldsWithState();
           clearAllFieldErrors();
 
           const birthDate = document.getElementById('birth-date').value;
@@ -340,6 +352,7 @@
           }
 
           // Validate form with email required
+          // syncFormFieldsWithState() is called inside validateNatalForm()
           if (!validateNatalForm(true)) {
             return false;
           }
