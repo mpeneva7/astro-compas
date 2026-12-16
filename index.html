@@ -218,9 +218,9 @@
             <p>Заяви разчитане на наталната си карта и разбери какво ти вещае годината напред. Ще получиш подробен анализ на личността, отношенията, работата и финансите ти, заедно с прогноза за важните периоди в годината. Работя лично по всяка карта и до 48 часа след заплащане ще получиш готовото разчитане на посочения имейл. Приемам ограничен брой заявки на ден, за да работя внимателно по всяка. Цена: 29 евро.</p>
           </div>
           <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; justify-content: center;">
-            <a class="gumroad-button btn btn-filled" href="https://stankova767.gumroad.com/l/dwwuw?wanted=true" data-gumroad-overlay-checkout="true" style="text-decoration: none; color: white; cursor: pointer;">
+            <button type="button" class="btn btn-filled" id="request-reading-btn" onclick="submitReadingRequest(event); return false;" onkeypress="if(event.key==='Enter') { submitReadingRequest(event); return false; }">
               <span>Заяви Разчитане</span>
-            </a>
+            </button>
             <span style="font-size: 1.1rem; font-weight: 600; color: var(--foreground);">29 евро</span>
           </div>
         </div>
@@ -298,6 +298,26 @@
             window.open(productUrl + '?wanted=true', 'gumroad');
           }
 
+          return false;
+        }
+
+        function submitReadingRequest(e) {
+          if (e) e.preventDefault();
+
+          // Validate form (chart generation requires: date, time, city, gender)
+          if (!validateNatalForm(false)) {
+            const natalForm = document.getElementById('natal-form');
+            if (natalForm) {
+              natalForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            return false;
+          }
+
+          // Form is valid - navigate to results/email page
+          // This would typically be: window.location.href = '/chart-results.html';
+          // Or show a modal with email form for sending the data
+          alert('✓ Формата е попълнена! Натисни OK за да видиш и изпратиш данните.');
+          // TODO: Implement chart results page or email sending modal
           return false;
         }
 
