@@ -218,11 +218,21 @@
             <p>Заяви разчитане на наталната си карта и разбери какво ти вещае годината напред. Ще получиш подробен анализ на личността, отношенията, работата и финансите ти, заедно с прогноза за важните периоди в годината. Работя лично по всяка карта и до 48 часа след заплащане ще получиш готовото разчитане на посочения имейл. Приемам ограничен брой заявки на ден, за да работя внимателно по всяка. Цена: 29 евро.</p>
           </div>
           <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; justify-content: center;">
-            <a class="gumroad-button btn btn-filled" href="https://stankova767.gumroad.com/l/dwwuw?wanted=true" data-gumroad-overlay-checkout="true" style="text-decoration: none; color: white; cursor: pointer;">
+            <button type="button" class="btn btn-filled" id="request-reading-btn" onclick="submitReadingRequest(event);">
               <span>Заяви Разчитане</span>
-            </a>
+            </button>
             <span style="font-size: 1.1rem; font-weight: 600; color: var(--foreground);">29 евро</span>
+            <p class="field-error" id="form-error-message" style="margin-top: 8px;"></p>
           </div>
+        </div>
+
+        <!-- Success state - shown after form submission -->
+        <div id="reading-success-state" style="display: none; text-align: center;">
+          <p style="color: var(--muted-foreground); font-size: 1rem; margin-bottom: 24px;">Данните са получени! Остава само плащането – 29 € с ДДС:</p>
+          <a class="gumroad-button btn btn-filled" href="https://stankova767.gumroad.com/l/dwwuw" data-gumroad-overlay-checkout="true" style="text-decoration: none; color: white; cursor: pointer; display: inline-flex;">
+            <span>Заяви разчитане</span>
+          </a>
+          <p style="color: var(--muted-foreground); font-size: 0.9rem; margin-top: 16px;">Използвай същия имейл като във формата.</p>
         </div>
       </form>
 
@@ -261,7 +271,74 @@
         }
 
         function showFormError(message) {
-          alert(message);
+          const errorEl = document.getElementById('form-error-message');
+          if (errorEl) {
+            errorEl.textContent = message;
+            errorEl.classList.add('show');
+          }
+        }
+
+        function submitReadingRequest(e) {
+          if (e) e.preventDefault();
+
+          // Clear previous errors
+          const errorEl = document.getElementById('form-error-message');
+          if (errorEl) {
+            errorEl.textContent = '';
+            errorEl.classList.remove('show');
+          }
+
+          // Validate form with email required
+          if (!validateNatalForm(true)) {
+            return false;
+          }
+
+          // Get form data
+          const natalForm = document.getElementById('natal-form');
+          const formData = new FormData(natalForm);
+
+          // Add required fields explicitly
+          const birthDate = document.getElementById('birth-date').value;
+          const birthTime = document.getElementById('birth-time').value;
+          const email = document.getElementById('email-input').value;
+          const city = document.getElementById('city-input').value;
+
+          formData.set('birth-date', birthDate);
+          formData.set('birth-time', birthTime);
+          formData.set('email', email);
+          formData.set('city', city);
+
+          // Show loading state
+          const submitBtn = document.getElementById('request-reading-btn');
+          const originalText = submitBtn.textContent;
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Изпращане…';
+
+          // Send to Formspree
+          fetch('https://formspree.io/f/mojgoggo', {
+            method: 'POST',
+            body: formData,
+            headers: {
+              'Accept': 'application/json'
+            }
+          })
+          .then(response => {
+            if (response.ok) {
+              // Success - show success state
+              natalForm.style.display = 'none';
+              document.getElementById('reading-success-state').style.display = 'block';
+              natalForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+              throw new Error('Грешка при изпращането');
+            }
+          })
+          .catch(error => {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+            showFormError('Грешка при изпращането на формата. Моля, попробвайте отново.');
+          });
+
+          return false;
         }
 
         function startNatalReading(e) {
