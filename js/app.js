@@ -1102,20 +1102,31 @@
 
   function updateDateField() {
     var label = $('date-field-label'), value = $('date-field-value');
+    var hiddenInput = $('birth-date');
     if (selectedBirthDate) {
       value.textContent = selectedBirthDate.getDate() + ' ' + BG_MONTHS_GEN[selectedBirthDate.getMonth()] + ' ' + selectedBirthDate.getFullYear();
       value.classList.add('filled'); label.classList.add('filled');
+      // Store in hidden input field for form submission (YYYY-MM-DD format)
+      var year = selectedBirthDate.getFullYear();
+      var month = pad2(selectedBirthDate.getMonth() + 1);
+      var day = pad2(selectedBirthDate.getDate());
+      hiddenInput.value = year + '-' + month + '-' + day;
     } else {
       value.textContent = ''; value.classList.remove('filled'); label.classList.remove('filled');
+      hiddenInput.value = '';
     }
   }
   function updateTimeField() {
     var label = $('time-field-label'), value = $('time-field-value');
+    var hiddenInput = $('birth-time');
     if (selectedBirthTime) {
       value.textContent = pad2(selectedBirthTime.h) + ':' + pad2(selectedBirthTime.m);
       value.classList.add('filled'); label.classList.add('filled');
+      // Store in hidden input field for form submission (HH:MM format)
+      hiddenInput.value = pad2(selectedBirthTime.h) + ':' + pad2(selectedBirthTime.m);
     } else {
       value.textContent = ''; value.classList.remove('filled'); label.classList.remove('filled');
+      hiddenInput.value = '';
     }
   }
 

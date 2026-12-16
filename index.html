@@ -301,6 +301,16 @@
           return false;
         }
 
+        function generateOrderNumber() {
+          // Format: AC-ГГММДД-XXXX (e.g., AC-261216-A3F7)
+          const now = new Date();
+          const year = String(now.getFullYear()).slice(2);
+          const month = String(now.getMonth() + 1).padStart(2, '0');
+          const day = String(now.getDate()).padStart(2, '0');
+          const random = Math.random().toString(16).substring(2, 6).toUpperCase().padEnd(4, '0');
+          return 'AC-' + year + month + day + '-' + random;
+        }
+
         function submitReadingRequest(e) {
           if (e) e.preventDefault();
 
@@ -313,30 +323,107 @@
             return false;
           }
 
-          // Form is valid - navigate to results/email page
-          // This would typically be: window.location.href = '/chart-results.html';
-          // Or show a modal with email form for sending the data
-          alert('✓ Формата е попълнена! Натисни OK за да видиш и изпратиш данните.');
-          // TODO: Implement chart results page or email sending modal
-          return false;
-        }
+          // Generate order number
+          const orderNumber = generateOrderNumber();
 
-        function openGumroadCheckout(e) {
-          if (e) e.preventDefault();
+          // Set order number in hidden field
+          const orderField = document.createElement('input');
+          orderField.type = 'hidden';
+          orderField.name = 'order-number';
+          orderField.value = orderNumber;
+          document.getElementById('natal-form').appendChild(orderField);
 
-          // Validate form before opening Gumroad (email is required for ordering)
-          if (!validateNatalForm(true)) {
-            const natalForm = document.getElementById('natal-form');
-            if (natalForm) {
-              natalForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          // Collect form data
+          const natalForm = document.getElementById('natal-form');
+          const formData = new FormData(natalForm);
+
+          // Add additional fields
+          formData.set('order-number', orderNumber);
+          formData.set('birth-date', document.getElementById('birth-date').value);
+          formData.set('birth-time', document.getElementById('birth-time').value);
+
+          // Show loading state on button
+          const submitBtn = document.getElementById('request-reading-btn');
+          const originalText = submitBtn.textContent;
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Изпращане…';
+
+          // Send form data to Formspree via fetch
+          fetch('https://formspree.io/f/mojgoggo', {
+            method: 'POST',
+            body: formData,
+            headers: {
+              'Accept': 'application/json'
             }
-            return false;
-          }
+          })
+          .then(response => {
+            if (response.ok) {
+              // Success - open Gumroad overlay with order number
+              submitBtn.disabled = false;
+              submitBtn.textContent = originalText;
 
-          // Open Gumroad overlay
-          openGumroadProduct(window.GUMROAD_PRODUCT.url, e);
+              // Show thank you message
+              showThankYouMessage(orderNumber);
+
+              // Open Gumroad overlay after short delay
+              setTimeout(() => {
+                openGumroadCheckout(orderNumber);
+              }, 500);
+            } else {
+              throw new Error('Form submission failed');
+            }
+          })
+          .catch(error => {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+            showFormError('Грешка при изпращането. Моля, попробвайте отново.');
+          });
+
           return false;
         }
+
+        function showThankYouMessage(orderNumber) {
+          var overlay = document.createElement('div');
+          overlay.style.cssText = 'position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:9998;';
+
+          var modal = document.createElement('div');
+          modal.style.cssText = 'background:var(--card); border:1px solid var(--border); border-radius:16px; padding:40px; max-width:480px; width:90%; text-align:center; position:relative;';
+
+          modal.innerHTML = '<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--success, #4CAF50)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 24px; display:block;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>' +
+            '<h3 style="color:var(--foreground); margin:0 0 12px; font-size:1.3rem;">Благодарим!</h3>' +
+            '<p style="color:var(--muted-foreground); margin:0 0 24px; font-size:0.95rem;">Получихме твоята заявка за разчитане.<br><strong>Номер на поръчката: ' + orderNumber + '</strong><br>Разчитането ще пристигне на имейла ти до 12 часа след плащането.</p>' +
+            '<button style="background:var(--primary); color:white; border:none; border-radius:8px; padding:12px 24px; font-weight:600; cursor:pointer; font-size:0.95rem;" onclick="this.closest(\'div\').remove()">Затвори</button>';
+
+          overlay.appendChild(modal);
+          overlay.onclick = function(e) {
+            if (e.target === overlay) overlay.remove();
+          };
+          document.body.appendChild(overlay);
+        }
+
+        function openGumroadCheckout(orderNumber) {
+          // Create a hidden link with Gumroad overlay
+          const gumroadUrl = 'https://stankova767.gumroad.com/l/dwwuw?wanted=true&order=' + encodeURIComponent(orderNumber);
+
+          if (window.Gumroad) {
+            const link = document.createElement('a');
+            link.href = gumroadUrl;
+            link.setAttribute('class', 'gumroad-button');
+            link.setAttribute('data-gumroad-overlay-checkout', 'true');
+            link.style.display = 'none';
+            document.body.appendChild(link);
+
+            // Trigger click on the hidden link
+            link.click();
+
+            // Clean up
+            setTimeout(() => link.remove(), 500);
+          } else {
+            // Fallback: open in new window if Gumroad script hasn't loaded
+            window.open(gumroadUrl, 'gumroad');
+          }
+        }
+
 
         function scrollToNatalForm(e) {
           if (e) e.preventDefault();
