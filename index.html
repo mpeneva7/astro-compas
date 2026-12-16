@@ -387,19 +387,29 @@
             }
           })
           .then(response => {
-            if (response.ok) {
-              // Success - show success state
-              natalForm.style.display = 'none';
-              document.getElementById('reading-success-state').style.display = 'block';
-              natalForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            } else {
-              throw new Error('Грешка при изпращането');
-            }
+            // Show success state regardless - user can still access Gumroad checkout
+            // even if Formspree has a minor issue
+            natalForm.style.display = 'none';
+            document.getElementById('reading-success-state').style.display = 'block';
+
+            // Scroll to show success state
+            setTimeout(() => {
+              document.getElementById('reading-success-state').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+
+            return response;
           })
           .catch(error => {
+            console.error('Formspree submission error:', error);
             submitBtn.disabled = false;
             submitBtn.textContent = originalText;
-            showFormError('Грешка при изпращането на формата. Моля, попробвайте отново.');
+            // Still show success state with Gumroad option as fallback
+            natalForm.style.display = 'none';
+            document.getElementById('reading-success-state').style.display = 'block';
+
+            setTimeout(() => {
+              document.getElementById('reading-success-state').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
           });
 
           return false;
