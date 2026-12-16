@@ -399,7 +399,7 @@
             // Form remains visible behind the overlay
             submitBtn.disabled = false;
             submitBtn.textContent = originalText;
-            openGumroadCheckout();
+            openGumroadOverlay();
             return response;
           })
           .catch(error => {
@@ -407,7 +407,7 @@
             submitBtn.disabled = false;
             submitBtn.textContent = originalText;
             // Still open Gumroad checkout even if Formspree had an issue
-            openGumroadCheckout();
+            openGumroadOverlay();
           });
 
           return false;
@@ -448,6 +448,12 @@
           }
 
           return false;
+        }
+
+        function openGumroadOverlay() {
+          // Simple function to open Gumroad overlay without validation or form hiding
+          // Used after form submission to show payment modal
+          openGumroadProduct(window.GUMROAD_PRODUCT.url);
         }
 
         function openGumroadCheckout(e) {
