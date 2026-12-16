@@ -194,7 +194,7 @@
             <p class="field-error" id="gender-error"></p>
           </div>
           <div class="m3-field">
-            <span class="m3-field-label">Имейл <span class="required">*</span></span>
+            <span class="m3-field-label">Имейл</span>
             <div class="m3-field-box">
               <span class="m3-field-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
               <input type="email" id="email-input" autocomplete="off" placeholder="Въведете имейл">
@@ -233,15 +233,25 @@
           id: 'dwwuw'
         };
 
-        function validateNatalForm() {
+        function validateNatalForm(requireEmail) {
           const birthDate = document.getElementById('birth-date').value;
           const birthTime = document.getElementById('birth-time').value;
           const cityInput = document.getElementById('city-input').value;
+          const emailInput = document.getElementById('email-input').value.trim();
           const errors = [];
 
           if (!birthDate) errors.push('Дата на раждане');
           if (!birthTime) errors.push('Час на раждане');
           if (!cityInput) errors.push('Място на раждане');
+
+          // Email is only required when ordering
+          if (requireEmail) {
+            if (!emailInput) {
+              errors.push('Имейл адрес');
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput)) {
+              errors.push('Валиден имейл адрес');
+            }
+          }
 
           if (errors.length > 0) {
             showFormError('Моля попълнете следните полета:\n• ' + errors.join('\n• '));
@@ -294,8 +304,8 @@
         function openGumroadCheckout(e) {
           if (e) e.preventDefault();
 
-          // Validate form before opening Gumroad
-          if (!validateNatalForm()) {
+          // Validate form before opening Gumroad (email is required for ordering)
+          if (!validateNatalForm(true)) {
             const natalForm = document.getElementById('natal-form');
             if (natalForm) {
               natalForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
