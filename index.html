@@ -431,20 +431,10 @@
         }
 
         function openGumroadOverlay() {
-          // Click the Gumroad button with overlay attribute
-          // Gumroad script will automatically open the modal
-          console.log('openGumroadOverlay called');
-
-          // Find the Gumroad button in the success state
-          const gumroadBtn = document.querySelector('[data-gumroad-overlay-checkout="true"]');
-          if (gumroadBtn) {
-            console.log('Found Gumroad button, clicking it');
-            gumroadBtn.click();
-          } else {
-            console.error('Gumroad button not found');
-            // Fallback: open in new window
-            window.open('https://stankova767.gumroad.com/l/dwwuw?wanted=true', '_blank');
-          }
+          // Open Gumroad checkout in new window
+          // Form stays visible in original window
+          console.log('Opening Gumroad checkout in new window');
+          window.open('https://stankova767.gumroad.com/l/dwwuw?wanted=true', '_blank');
         }
 
         function openGumroadCheckout(e) {
