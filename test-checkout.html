@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Разчитане на натална карта – АстроКомпас</title>
+<meta name="description" content="Разчитане на натална карта с подробен анализ на личността, отношенията и карирерата.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
+<link rel="stylesheet" href="css/style.css?v=2">
+<script src="https://gumroad.com/js/gumroad.js"></script>
+<style>
+  .test-checkout-container {
+    max-width: 800px;
+    margin: 80px auto;
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .test-checkout-container h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--foreground);
+    margin-bottom: 10px;
+    font-family: var(--font-heading);
+  }
+
+  .test-checkout-container .subtitle {
+    font-size: 1rem;
+    color: var(--muted-foreground);
+    margin-bottom: 40px;
+    line-height: 1.6;
+  }
+
+  .buttons-section {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-bottom: 50px;
+  }
+
+  .button-group {
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
+
+  .button-group h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 15px;
+  }
+
+  /* Gumroad button styling */
+  .gumroad-button {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 14px 34px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+  }
+
+  .gumroad-button:hover {
+    background: var(--primary);
+    filter: brightness(1.1);
+  }
+
+  /* Custom styled button (without gumroad-button class) */
+  .btn-custom {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 14px 34px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+  }
+
+  .btn-custom:hover {
+    background: var(--primary);
+    filter: brightness(1.1);
+  }
+
+  .info-text {
+    font-size: 0.85rem;
+    color: var(--muted-foreground);
+    margin-top: 15px;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 12px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    color: var(--foreground);
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .back-link:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+</style>
+</head>
+<body>
+
+<header class="appbar" id="appbar">
+  <div class="appbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">✦</span>
+      <span class="brand-name">АстроКомпас</span>
+    </a>
+    <nav class="appbar-nav">
+      <a href="index.html#hero">Начало</a>
+      <a href="index.html#moon">Луна</a>
+      <a href="index.html#horoscope">Хороскоп</a>
+      <a href="index.html#natal">Натална карта</a>
+    </nav>
+    <button class="menu-btn" id="menu-open-btn" aria-label="Меню" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="test-checkout-container">
+  <h1>Разчитане на натална карта</h1>
+  <p class="subtitle">Подробен анализ на личността, отношенията, работата и финансите<br>28,80 €</p>
+
+  <div class="buttons-section">
+    <div class="button-group">
+      <h3>Вариант 1: С Gumroad стил</h3>
+      <a class="gumroad-button" href="https://stankova767.gumroad.com/l/dwwuw" data-gumroad-overlay-checkout="true">Поръчай разчитане</a>
+      <p class="info-text">Използва gumroad-button класа (Gumroad стил)</p>
+    </div>
+
+    <div class="button-group">
+      <h3>Вариант 2: Персонализиран стил</h3>
+      <a class="btn-custom" href="https://stankova767.gumroad.com/l/dwwuw" data-gumroad-overlay-checkout="true">Поръчай разчитане</a>
+      <p class="info-text">Без gumroad-button клас (стилизиран като сайта)</p>
+    </div>
+  </div>
+
+  <a href="index.html" class="back-link">← Назад към сайта</a>
+</div>
+
+<script>
+  // Handle menu button
+  const menuBtn = document.getElementById('menu-open-btn');
+  if (menuBtn) {
+    menuBtn.addEventListener('click', function() {
+      console.log('Menu button clicked');
+    });
+  }
+</script>
+
+</body>
+</html>
