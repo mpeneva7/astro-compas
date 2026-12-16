@@ -430,52 +430,21 @@
           return false;
         }
 
-        function openGumroadProduct(productUrl, e) {
-          if (e) e.preventDefault();
-
-          console.log('openGumroadProduct called, URL:', productUrl);
-          console.log('window.Gumroad:', !!window.Gumroad);
-
-          // Use Gumroad's built-in overlay opening
-          if (window.Gumroad && window.Gumroad.open) {
-            try {
-              const productId = productUrl.split('/').pop().split('?')[0];
-              console.log('Opening Gumroad overlay with product:', productId);
-              window.Gumroad.open({
-                product_id: productId,
-                is_upgrade_flow: false,
-                wanted: true
-              });
-            } catch (err) {
-              console.error('Error opening Gumroad:', err);
-              triggerGumroadButton(productUrl);
-            }
-          } else {
-            console.log('Gumroad not loaded, using button fallback');
-            triggerGumroadButton(productUrl);
-          }
-
-          return false;
-        }
-
-        function triggerGumroadButton(productUrl) {
-          // Create a hidden Gumroad button and click it
-          const btn = document.createElement('a');
-          btn.href = productUrl;
-          btn.className = 'gumroad-button';
-          btn.setAttribute('data-gumroad-overlay-checkout', 'true');
-          btn.style.display = 'none';
-          document.body.appendChild(btn);
-          console.log('Triggering Gumroad button');
-          btn.click();
-          setTimeout(() => btn.remove(), 100);
-        }
-
         function openGumroadOverlay() {
-          // Simple function to open Gumroad overlay without validation or form hiding
-          // Used after form submission to show payment modal
+          // Click the Gumroad button with overlay attribute
+          // Gumroad script will automatically open the modal
           console.log('openGumroadOverlay called');
-          openGumroadProduct(window.GUMROAD_PRODUCT.url);
+
+          // Find the Gumroad button in the success state
+          const gumroadBtn = document.querySelector('[data-gumroad-overlay-checkout="true"]');
+          if (gumroadBtn) {
+            console.log('Found Gumroad button, clicking it');
+            gumroadBtn.click();
+          } else {
+            console.error('Gumroad button not found');
+            // Fallback: open in new window
+            window.open('https://stankova767.gumroad.com/l/dwwuw?wanted=true', '_blank');
+          }
         }
 
         function openGumroadCheckout(e) {
