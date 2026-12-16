@@ -351,9 +351,17 @@
             errorEl.classList.remove('show');
           }
 
-          // Validate form with email required
+          // Validate form (email not required here - will be collected by Gumroad)
           // syncFormFieldsWithState() is called inside validateNatalForm()
-          if (!validateNatalForm(true)) {
+          if (!validateNatalForm(false)) {
+            return false;
+          }
+
+          // Email is required for Gumroad, so check it here
+          const emailInput = document.getElementById('email-input').value.trim();
+          if (!emailInput || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput)) {
+            showFieldError('email-error', 'Моля, въведи валиден имейл адрес.');
+            document.getElementById('email-input').focus();
             return false;
           }
 
