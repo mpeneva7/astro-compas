@@ -395,29 +395,19 @@
             }
           })
           .then(response => {
-            // Show success state regardless - user can still access Gumroad checkout
-            // even if Formspree has a minor issue
-            natalForm.style.display = 'none';
-            document.getElementById('reading-success-state').style.display = 'block';
-
-            // Scroll to show success state
-            setTimeout(() => {
-              document.getElementById('reading-success-state').scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 100);
-
+            // Data sent to Formspree - now open Gumroad checkout overlay
+            // Form remains visible behind the overlay
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+            openGumroadCheckout();
             return response;
           })
           .catch(error => {
             console.error('Formspree submission error:', error);
             submitBtn.disabled = false;
             submitBtn.textContent = originalText;
-            // Still show success state with Gumroad option as fallback
-            natalForm.style.display = 'none';
-            document.getElementById('reading-success-state').style.display = 'block';
-
-            setTimeout(() => {
-              document.getElementById('reading-success-state').scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 100);
+            // Still open Gumroad checkout even if Formspree had an issue
+            openGumroadCheckout();
           });
 
           return false;
