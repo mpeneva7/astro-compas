@@ -1100,6 +1100,14 @@
   var selectedBirthDate = null; // Date (само ден/месец/година)
   var selectedBirthTime = null; // {h, m}
 
+  function clearFieldError(fieldId) {
+    var errorEl = $(fieldId + '-error');
+    if (errorEl) {
+      errorEl.textContent = '';
+      errorEl.classList.remove('show');
+    }
+  }
+
   function updateDateField() {
     var label = $('date-field-label'), value = $('date-field-value');
     var hiddenField = $('birth-date');
@@ -1111,6 +1119,8 @@
       var month = pad2(selectedBirthDate.getMonth() + 1);
       var day = pad2(selectedBirthDate.getDate());
       hiddenField.value = year + '-' + month + '-' + day;
+      // Clear any validation error for this field
+      clearFieldError('date');
     } else {
       value.textContent = ''; value.classList.remove('filled'); label.classList.remove('filled');
       hiddenField.value = '';
@@ -1124,6 +1134,8 @@
       value.classList.add('filled'); label.classList.add('filled');
       // Store in hidden input for form submission (HH:MM format)
       hiddenField.value = pad2(selectedBirthTime.h) + ':' + pad2(selectedBirthTime.m);
+      // Clear any validation error for this field
+      clearFieldError('time');
     } else {
       value.textContent = ''; value.classList.remove('filled'); label.classList.remove('filled');
       hiddenField.value = '';
@@ -1264,6 +1276,14 @@
     });
     $('time-field-btn').addEventListener('click', function () {
       openTimePicker(selectedBirthTime, function (t) { selectedBirthTime = t; updateTimeField(); });
+    });
+
+    // Clear validation errors when user edits fields
+    $('city-input').addEventListener('input', function () {
+      clearFieldError('city');
+    });
+    $('email-input').addEventListener('input', function () {
+      clearFieldError('email');
     });
 
     // Button A: View quick (calculate and show results)

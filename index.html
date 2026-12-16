@@ -158,6 +158,7 @@
               <span class="m3-field-value" id="date-field-value"></span>
               <svg class="m3-field-caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
+            <p class="field-error" id="date-error"></p>
           </div>
           <div class="m3-field">
             <span class="m3-field-label" id="time-field-label">Час на раждане <span class="required">*</span></span>
@@ -166,6 +167,7 @@
               <span class="m3-field-value" id="time-field-value"></span>
               <svg class="m3-field-caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
+            <p class="field-error" id="time-error"></p>
           </div>
           <div class="m3-field" id="city-field-wrap">
             <span class="m3-field-label">Място на раждане <span class="required">*</span></span>
@@ -243,31 +245,80 @@
           id: 'dwwuw'
         };
 
+        function clearAllFieldErrors() {
+          document.querySelectorAll('.field-error').forEach(el => {
+            el.textContent = '';
+            el.classList.remove('show');
+          });
+          document.getElementById('form-error-message').textContent = '';
+          document.getElementById('form-error-message').classList.remove('show');
+        }
+
+        function showFieldError(fieldId, message) {
+          const errorEl = document.getElementById(fieldId);
+          if (errorEl) {
+            errorEl.textContent = message;
+            errorEl.classList.add('show');
+          }
+        }
+
         function validateNatalForm(requireEmail) {
+          clearAllFieldErrors();
+
           const birthDate = document.getElementById('birth-date').value;
           const birthTime = document.getElementById('birth-time').value;
           const cityInput = document.getElementById('city-input').value;
           const emailInput = document.getElementById('email-input').value.trim();
-          const errors = [];
 
-          if (!birthDate) errors.push('Дата на раждане');
-          if (!birthTime) errors.push('Час на раждане');
-          if (!cityInput) errors.push('Място на раждане');
+          let isValid = true;
+          let firstInvalidField = null;
+
+          // Validate date
+          if (!birthDate) {
+            showFieldError('date-error', 'Моля, въведи дата на раждане.');
+            if (!firstInvalidField) firstInvalidField = 'date-field-btn';
+            isValid = false;
+          }
+
+          // Validate time
+          if (!birthTime) {
+            showFieldError('time-error', 'Моля, въведи час на раждане.');
+            if (!firstInvalidField) firstInvalidField = 'time-field-btn';
+            isValid = false;
+          }
+
+          // Validate city
+          if (!cityInput) {
+            showFieldError('city-error', 'Моля, въведи място на раждане.');
+            if (!firstInvalidField) firstInvalidField = 'city-input';
+            isValid = false;
+          }
 
           // Email is only required when ordering
           if (requireEmail) {
             if (!emailInput) {
-              errors.push('Имейл адрес');
+              showFieldError('email-error', 'Моля, въведи имейл адрес.');
+              if (!firstInvalidField) firstInvalidField = 'email-input';
+              isValid = false;
             } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput)) {
-              errors.push('Валиден имейл адрес');
+              showFieldError('email-error', 'Моля, въведи валиден имейл адрес.');
+              if (!firstInvalidField) firstInvalidField = 'email-input';
+              isValid = false;
             }
           }
 
-          if (errors.length > 0) {
-            showFormError('Моля попълнете следните полета:\n• ' + errors.join('\n• '));
-            return false;
+          // Scroll to and focus first invalid field
+          if (!isValid && firstInvalidField) {
+            const field = document.getElementById(firstInvalidField);
+            if (field) {
+              setTimeout(() => {
+                field.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                field.focus();
+              }, 100);
+            }
           }
-          return true;
+
+          return isValid;
         }
 
         function showFormError(message) {
