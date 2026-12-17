@@ -1075,26 +1075,26 @@ section { padding: 40px 20px; }
 
 .about-wrapper {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 60px;
+  grid-template-columns: auto 1fr;
+  gap: 50px;
   align-items: center;
-  max-width: 1152px;
+  max-width: 900px;
   margin: 0 auto;
 }
 
 .about-image-col {
   display: flex;
   justify-content: center;
+  align-items: center;
 }
 
 .about-figure {
   margin: 0;
   overflow: hidden;
-  border-radius: 20px;
-  aspect-ratio: 3 / 4;
-  max-width: 320px;
-  width: 100%;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  border-radius: 50%;
+  width: 140px;
+  height: 140px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 .about-portrait {
